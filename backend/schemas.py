@@ -2,7 +2,7 @@
 from datetime import date
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class TransactionCreate(BaseModel):
@@ -42,6 +42,13 @@ class ContractUpdate(BaseModel):
     notice_days: Optional[int] = Field(default=None, ge=0, le=365)
     active: Optional[bool] = None
 
+    @field_validator("*", mode="before")
+    @classmethod
+    def no_null(cls, value):
+        if value is None:
+            raise ValueError("darf nicht null sein")
+        return value
+
 
 class DebtCreate(BaseModel):
     name: str = Field(min_length=1, max_length=100)
@@ -55,6 +62,13 @@ class DebtUpdate(BaseModel):
     remaining_amount: Optional[float] = Field(default=None, ge=0)
     monthly_rate: Optional[float] = Field(default=None, ge=0)
     interest_rate: Optional[float] = Field(default=None, ge=0)
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def no_null(cls, value):
+        if value is None:
+            raise ValueError("darf nicht null sein")
+        return value
 
 
 class BankCreate(BaseModel):
@@ -74,3 +88,9 @@ class ReviewCreate(BaseModel):
 class SimulationRequest(BaseModel):
     item: str = "Anschaffung"
     cost: float = Field(ge=0)
+
+
+class AccountCreate(BaseModel):
+    customer_name: str = Field(min_length=1, max_length=100)
+    bank_id: int
+    iban: str = Field(pattern=r"^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$")  # ohne Leerzeichen

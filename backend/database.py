@@ -75,6 +75,17 @@ CREATE TABLE IF NOT EXISTS bank_reviews (
     created_at   TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_reviews_bank ON bank_reviews (bank_id);
+
+-- Kundenkonten (Daten kommen von der Bank-API)
+CREATE TABLE IF NOT EXISTS customer_accounts (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_name TEXT    NOT NULL,
+    bank_id       INTEGER NOT NULL REFERENCES banks (id),
+    iban          TEXT    NOT NULL UNIQUE,
+    balance       REAL    NOT NULL,
+    currency      TEXT    NOT NULL,
+    synced_at     TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 """
 
 # Nur Namen, keine erfundenen Gebühren/Zinsen. Werte kommen später über POST /banks.

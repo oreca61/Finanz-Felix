@@ -4,16 +4,21 @@ Finanz Felix – Backend (FastAPI + SQLite)
 Start:  uvicorn main:app --reload      (im Ordner backend/)
 Docs:   http://127.0.0.1:8000/docs
 """
+import sqlite3
 from contextlib import asynccontextmanager
 from datetime import date
 from typing import Literal, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
+import accounts
+import errors
 import schemas
 import services
 from database import get_db, init_db
+import uvicorn
 
 
 @asynccontextmanager
@@ -31,6 +36,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Kundenkonten und verständliche Fehlermeldungen
+app.include_router(accounts.router)
+app.add_exception_handler(RequestValidationError, errors.validation_error)
+app.add_exception_handler(sqlite3.IntegrityError, errors.database_error)
 
 
 # =====================================================================
@@ -447,3 +457,6 @@ def create_review(bank_id: int, data: schemas.ReviewCreate, db=Depends(get_db)):
 @app.post("/simulate")
 def simulate(data: schemas.SimulationRequest, db=Depends(get_db)):
     return services.run_simulation(db, data.item, data.cost)
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8000)
