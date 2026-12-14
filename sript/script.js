@@ -1,179 +1,251 @@
-// Tab Navigation
+// Initialer Datenbestand
+let transactions = [
+    { id: 1, name: "Gehalt", amount: 2850.00, type: "income", date: "01.11.2026", account: "Girokonto Hauptbank", isFixed: true },
+    { id: 2, name: "Miete & Nebenkosten", amount: 850.00, type: "expense", date: "02.11.2026", account: "Girokonto Hauptbank", isFixed: true },
+    { id: 3, name: "Supermarkt Einkauf", amount: 124.50, type: "expense", date: "05.11.2026", account: "Kreditkarte", isFixed: false },
+    { id: 4, name: "Strom & Internet", amount: 95.00, type: "expense", date: "10.11.2026", account: "Girokonto Hauptbank", isFixed: true }
+];
+
+let currentSavings = 1200;
+let targetSavings = 3000;
+let isAlertSimulated = false;
+
+const banks = [
+    { name: "NeoBank Direct", rating: 4.8, friendliness: "Sehr hoch", fee: "0,00 € / Mo.", highlight: "Kostenloses Unterkonto & KI-Sparen", tags: ["Gratis", "App-First"] },
+    { name: "Sparda Smart", rating: 4.5, friendliness: "Hoch", fee: "1,50 € / Mo.", highlight: "Faire Konditionen & Gute Beratung", tags: ["Regional", "Service"] },
+    { name: "Ethik Capital Bank", rating: 4.2, friendliness: "Sehr hoch", fee: "3,00 € / Mo.", highlight: "Nachhaltiges Banking mit Impact", tags: ["ESG", "Green"] }
+];
+
+const subscriptions = [
+    { name: "Netflix Premium", amount: "17,99 € / Mo.", renewDate: "15.12.2026", status: "Aktiv" },
+    { name: "Fitnessstudio", amount: "29,90 € / Mo.", renewDate: "31.12.2026", status: "Kündbar" }
+];
+
+// App-Initialisierung
+document.addEventListener('DOMContentLoaded', () => {
+    updateDashboard();
+    renderBanks();
+    renderSubscriptions();
+});
+
+// Tab Wechsel Logik
 function switchTab(tabName) {
-    document.querySelectorAll('nav .tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.getElementById('tab-' + tabName).classList.add('active');
+    document.querySelectorAll('section[id^="content-"]').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.add('text-slate-300');
+    });
 
-    document.getElementById('content-dashboard').classList.add('hidden');
-    document.getElementById('content-banks').classList.add('hidden');
-    document.getElementById('content-requirements').classList.add('hidden');
+    const activeSection = document.getElementById(`content-${tabName}`);
+    const activeTabBtn = document.getElementById(`tab-${tabName}`);
 
-    document.getElementById('content-' + tabName).classList.remove('hidden');
+    if (activeSection) activeSection.classList.remove('hidden');
+    if (activeTabBtn) {
+        activeTabBtn.classList.add('active');
+        activeTabBtn.classList.remove('text-slate-300');
+    }
 }
 
-// Sparziel Interaktivität (Initial 0)
-let currentSavings = 0;
-let targetSavings = 0;
+// Dashboard-Werte neu berechnen & rendern
+function updateDashboard() {
+    let income = 0;
+    let expenses = 0;
+    let fixedCosts = 0;
 
-function updateSavingsUI() {
-    if (targetSavings <= 0) {
-        document.getElementById('currentSavingsText').innerText = '0 €';
-        document.getElementById('targetSavingsText').innerText = ' / 0 €';
-        document.getElementById('savingsProgressBar').style.width = '0%';
-        document.getElementById('progressPercentageText').innerText = '0% erreicht';
-        document.getElementById('remainingSavingsText').innerText = 'Noch 0 € verbleibend';
+    transactions.forEach(t => {
+        if (t.type === 'income') {
+            income += t.amount;
+        } else {
+            expenses += t.amount;
+            if (t.isFixed) fixedCosts += t.amount;
+        }
+    });
+
+    document.getElementById('totalIncomeDisplay').innerText = formatEuro(income);
+    document.getElementById('totalExpenseDisplay').innerText = formatEuro(expenses);
+    document.getElementById('fixedCostsDisplay').innerText = formatEuro(fixedCosts);
+    document.getElementById('emergencyFundDisplay').innerText = formatEuro(currentSavings);
+
+    document.getElementById('incomeSubtext').innerText = `${transactions.filter(t => t.type === 'income').length} Einnahme(n) diesen Monat`;
+
+    renderTransactions();
+    updateSavingsProgress();
+}
+
+function renderTransactions() {
+    const tbody = document.getElementById('transactionTableBody');
+    if (transactions.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-xs text-slate-400">Keine Buchungen vorhanden.</td></tr>`;
         return;
     }
 
-    const percentage = Math.min(100, Math.round((currentSavings / targetSavings) * 100));
-    const remaining = Math.max(0, targetSavings - currentSavings);
-
-    document.getElementById('currentSavingsText').innerText = currentSavings.toLocaleString('de-DE') + ' €';
-    document.getElementById('targetSavingsText').innerText = ' / ' + targetSavings.toLocaleString('de-DE') + ' €';
-    document.getElementById('savingsProgressBar').style.width = percentage + '%';
-    document.getElementById('progressPercentageText').innerText = percentage + '% erreicht';
-    document.getElementById('remainingSavingsText').innerText = `Noch ${remaining.toLocaleString('de-DE')} € verbleibend`;
+    tbody.innerHTML = transactions.map(t => `
+        <tr class="hover:bg-slate-50/50 transition">
+            <td class="py-3 font-medium text-slate-900">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full ${t.type === 'income' ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
+                    ${t.name}
+                </div>
+            </td>
+            <td class="py-3 text-slate-500 text-xs">${t.date}</td>
+            <td class="py-3 text-slate-500 text-xs">${t.account}</td>
+            <td class="py-3 text-right font-semibold ${t.type === 'income' ? 'text-emerald-600' : 'text-slate-900'}">
+                ${t.type === 'income' ? '+' : '-'} ${formatEuro(t.amount)}
+            </td>
+        </tr>
+    `).join('');
 }
 
+// Sparziel Logik
 function addSavings(amount) {
-    if (targetSavings === 0) {
-        alert('Bitte erst ein Sparziel definieren.');
-        return;
-    }
-    if (currentSavings + amount <= targetSavings) {
-        currentSavings += amount;
-        updateSavingsUI();
-    } else {
-        currentSavings = targetSavings;
-        updateSavingsUI();
-        alert('Sparziel bereits vollständig erreicht! 🎉');
-    }
+    currentSavings += amount;
+    updateSavingsProgress();
 }
 
 function resetSavings() {
-    currentSavings = 0;
-    updateSavingsUI();
+    currentSavings = 1200;
+    updateSavingsProgress();
 }
 
-// Frühwarnsystem Alert Demo
-let alertActive = false;
+function updateSavingsProgress() {
+    const percentage = Math.min(Math.round((currentSavings / targetSavings) * 100), 100);
+    const remaining = Math.max(targetSavings - currentSavings, 0);
+
+    document.getElementById('currentSavingsText').innerText = formatEuro(currentSavings);
+    document.getElementById('targetSavingsText').innerText = ` / ${formatEuro(targetSavings)}`;
+    document.getElementById('savingsProgressBar').style.width = `${percentage}%`;
+    document.getElementById('progressPercentageText').innerText = `${percentage}% erreicht`;
+    document.getElementById('remainingSavingsText').innerText = `Noch ${formatEuro(remaining)} verbleibend`;
+    document.getElementById('emergencyFundDisplay').innerText = formatEuro(currentSavings);
+}
+
+// Warnung simulieren
 function toggleAlertDemo() {
     const banner = document.getElementById('warningBanner');
-    alertActive = !alertActive;
+    const icon = document.getElementById('warningIcon');
+    const title = document.getElementById('warningTitle');
+    const badge = document.getElementById('warningBadge');
+    const text = document.getElementById('warningText');
 
-    if (alertActive) {
-        banner.className = "bg-rose-50 border border-rose-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm transition";
-        banner.innerHTML = `
-            <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl shrink-0">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-slate-900">Frühwarnung: Hohes Risiko für Engpass!</h3>
-                        <span class="bg-rose-200 text-rose-800 text-xs px-2.5 py-0.5 rounded-full font-semibold">Achtung</span>
-                    </div>
-                    <p class="text-sm text-slate-600 mt-0.5">Geplante Ausgaben übersteigen deinen verfügbaren Freibetrag. Buche Ausgaben um!</p>
-                </div>
-            </div>
-            <button onclick="toggleAlertDemo()" class="text-xs bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-3 py-2 rounded-lg font-medium transition shrink-0">
-                Warnung zurücksetzen
-            </button>
-        `;
+    isAlertSimulated = !isAlertSimulated;
+
+    if (isAlertSimulated) {
+        banner.className = "bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm transition-all duration-300";
+        icon.className = "w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0";
+        icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+        title.innerText = "Frühwarnsystem: Liquiditätsengpass droht!";
+        badge.className = "bg-amber-200 text-amber-800 text-xs px-2.5 py-0.5 rounded-full font-semibold";
+        badge.innerText = "Achtung";
+        text.innerText = "Warnung: Hohe anstehende Fixkosten am 15. November. Dein Gehaltseingang deckt die Ausgaben knapp ab.";
     } else {
-        banner.className = "bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm transition";
-        banner.innerHTML = `
-            <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-slate-900">Frühwarnsystem: Status Optimal</h3>
-                        <span class="bg-emerald-200 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-semibold">Sicher</span>
-                    </div>
-                    <p class="text-sm text-slate-600 mt-0.5">Keine Engpässe prognostiziert. Dein Liquditäts-Puffer deckt deine Fixkosten ab.</p>
-                </div>
-            </div>
-            <button onclick="toggleAlertDemo()" class="text-xs bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-3 py-2 rounded-lg font-medium transition shrink-0">
-                <i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1"></i> Engpass-Warnung simulieren
-            </button>
-        `;
+        banner.className = "bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm transition-all duration-300";
+        icon.className = "w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0";
+        icon.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
+        title.innerText = "Frühwarnsystem: Status Optimal";
+        badge.className = "bg-emerald-200 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-semibold";
+        badge.innerText = "Sicher";
+        text.innerText = "Keine Engpässe prognostiziert. Dein Liquiditäts-Puffer deckt deine Fixkosten ab.";
     }
 }
 
-// Banken Filter
-function filterBanks() {
-    const query = document.getElementById('bankSearchInput').value.toLowerCase();
-    const cards = document.querySelectorAll('.bank-card');
+// Banken rendern & filtern
+function renderBanks(filterText = '') {
+    const grid = document.getElementById('bankCardsGrid');
+    const filtered = banks.filter(b => b.name.toLowerCase().includes(filterText.toLowerCase()));
 
-    cards.forEach(card => {
-        const name = card.getAttribute('data-name').toLowerCase();
-        if (name.includes(query)) {
-            card.classList.remove('hidden');
-        } else {
-            card.classList.add('hidden');
-        }
-    });
+    grid.innerHTML = filtered.map(b => `
+        <div class="border border-slate-200 rounded-2xl p-5 hover:shadow-md transition bg-white flex flex-col justify-between">
+            <div>
+                <div class="flex justify-between items-start mb-3">
+                    <h3 class="font-bold text-slate-900 text-lg">${b.name}</h3>
+                    <span class="bg-amber-50 text-amber-700 text-xs font-semibold px-2 py-1 rounded-md flex items-center gap-1">
+                        <i class="fa-solid fa-star text-amber-400"></i> ${b.rating}
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">${b.highlight}</p>
+                <div class="space-y-2 text-xs text-slate-600 mb-4">
+                    <div class="flex justify-between"><span>Konto-Gebühr:</span> <strong class="text-slate-900">${b.fee}</strong></div>
+                    <div class="flex justify-between"><span>Kundenfreundlichkeit:</span> <strong class="text-emerald-600">${b.friendliness}</strong></div>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                ${b.tags.map(t => `<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium">${t}</span>`).join('')}
+            </div>
+        </div>
+    `).join('');
 }
 
-// Modals Handling
+function filterBanks() {
+    const query = document.getElementById('bankSearchInput').value;
+    renderBanks(query);
+}
+
+// Abonnements rendern
+function renderSubscriptions() {
+    const list = document.getElementById('subscriptionsList');
+    list.innerHTML = subscriptions.map(s => `
+        <div class="p-3 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
+            <div>
+                <h4 class="font-semibold text-slate-900 text-xs">${s.name}</h4>
+                <p class="text-[10px] text-slate-400">Verlängerung: ${s.renewDate}</p>
+            </div>
+            <div class="text-right">
+                <span class="text-xs font-bold text-slate-700">${s.amount}</span>
+                <span class="block text-[10px] text-emerald-600 font-medium">${s.status}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Modal Hilfsfunktionen & Aktionen
 function openModal(id) {
     document.getElementById(id).classList.remove('hidden');
+    document.getElementById(id).classList.add('flex');
 }
 
 function closeModal(id) {
     document.getElementById(id).classList.add('hidden');
+    document.getElementById(id).classList.remove('flex');
 }
 
-// Buchungen hinzufügen
 function handleAddTransaction(event) {
     event.preventDefault();
     const name = document.getElementById('txName').value;
     const amount = parseFloat(document.getElementById('txAmount').value);
     const type = document.getElementById('txType').value;
+    const account = document.getElementById('txAccount').value;
+    const isFixed = document.getElementById('txIsFixed').value === 'true';
 
-    const tbody = document.getElementById('transactionTableBody');
+    transactions.unshift({
+        id: Date.now(),
+        name,
+        amount,
+        type,
+        date: new Date().toLocaleDateString('de-DE'),
+        account,
+        isFixed
+    });
 
-    // Entfernt "Keine Buchungen"-Platzhalter falls noch aktiv
-    if (tbody.children.length === 1 && tbody.children[0].innerText.includes('Keine Buchungen')) {
-        tbody.innerHTML = '';
-    }
-
-    const tr = document.createElement('tr');
-    const formattedAmount = (type === 'income' ? '+' : '-') + Math.abs(amount).toFixed(2) + ' €';
-    const textColor = type === 'income' ? 'text-emerald-600' : 'text-slate-900';
-
-    tr.innerHTML = `
-        <td class="py-3 flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs"><i class="fa-solid fa-receipt"></i></div>
-            <span class="font-medium text-slate-800">${name}</span>
-        </td>
-        <td class="py-3 text-xs text-slate-500">Heute</td>
-        <td class="py-3 text-xs text-slate-500">Manuelle Buchung</td>
-        <td class="py-3 font-bold ${textColor} text-right">${formattedAmount}</td>
-    `;
-
-    tbody.insertBefore(tr, tbody.firstChild);
+    updateDashboard();
     closeModal('addTransactionModal');
-    event.target.reset();
+    document.getElementById('transactionForm').reset();
 }
 
-// Szenario Simulation
 function runSimulation() {
-    const item = document.getElementById('simItem').value || 'Anschaffung';
-    const cost = parseFloat(document.getElementById('simCost').value) || 0;
-    const res = document.getElementById('simResult');
+    const exp = parseFloat(document.getElementById('simExpense').value) || 0;
+    const mExp = parseFloat(document.getElementById('simMonthlyExpense').value) || 0;
+    const resultBox = document.getElementById('simResult');
 
-    res.classList.remove('hidden');
-    if (cost <= 250) {
-        res.className = "p-3 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-medium";
-        res.innerText = `✅ Grünes Licht: Die Kosten für "${item}" (${cost} €) liegen im sicheren Rahmen deines monatlichen Freibetrags.`;
+    const newBuffer = currentSavings - exp;
+    resultBox.classList.remove('hidden');
+
+    if (newBuffer < 0) {
+        resultBox.innerHTML = `⚠️ <strong>Achtung:</strong> Die Sonderausgabe würde deinen Notgroschen um ${formatEuro(Math.abs(newBuffer))} übersteigen!`;
     } else {
-        res.className = "p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 text-xs font-medium";
-        res.innerText = `⚠️ Empfehlung: Für "${item}" (${cost} €/Monat) empfiehlt Felix das Anlegen eines Unterkontos mit einer Sparrate von 3 Monaten.`;
+        resultBox.innerHTML = `✅ <strong>Szenario tragbar:</strong> Dein Rest-Notgroschen beträgt danach noch ${formatEuro(newBuffer)}. Zusatzkosten belasten dein monatliches Budget mit ${formatEuro(mExp)}.`;
     }
 }
 
-function openBankReviewModal(bankName) {
-    alert(`Bewertungsformular für ${bankName} aufgerufen (REQ-02/REQ-12).`);
+function formatEuro(val) {
+    return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(val);
 }

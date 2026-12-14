@@ -13,10 +13,10 @@
     <!-- Externe Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="text-slate-800 antialiased min-h-screen flex flex-col bg-slate-50">
 
     <!-- Header / Navigation -->
-    <header class="bg-brand-navy text-white sticky top-0 z-50 shadow-md">
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-green-400 flex items-center justify-center text-slate-900 text-xl font-bold shadow-lg">
@@ -75,17 +75,17 @@
         <section id="content-dashboard" class="space-y-8">
             
             <!-- Frühwarnsystem Banner -->
-            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm" id="warningBanner">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm transition-all duration-300" id="warningBanner">
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0" id="warningIcon">
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h3 class="font-bold text-slate-900">Frühwarnsystem: Status Optimal</h3>
-                            <span class="bg-emerald-200 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-semibold">Sicher</span>
+                            <h3 class="font-bold text-slate-900" id="warningTitle">Frühwarnsystem: Status Optimal</h3>
+                            <span class="bg-emerald-200 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-semibold" id="warningBadge">Sicher</span>
                         </div>
-                        <p class="text-sm text-slate-600 mt-0.5">Keine Engpässe prognostiziert. Dein Liquditäts-Puffer deckt deine Fixkosten ab.</p>
+                        <p class="text-sm text-slate-600 mt-0.5" id="warningText">Keine Engpässe prognostiziert. Dein Liquiditäts-Puffer deckt deine Fixkosten ab.</p>
                     </div>
                 </div>
                 <button onclick="toggleAlertDemo()" class="text-xs bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-3 py-2 rounded-lg font-medium transition shrink-0">
@@ -104,7 +104,7 @@
                         </div>
                     </div>
                     <div class="text-2xl font-bold text-slate-900 mt-2" id="totalIncomeDisplay">0,00 €</div>
-                    <div class="text-xs text-slate-500 font-medium mt-2 flex items-center gap-1">
+                    <div class="text-xs text-slate-500 font-medium mt-2 flex items-center gap-1" id="incomeSubtext">
                         Keine Daten vorhanden
                     </div>
                 </div>
@@ -172,28 +172,28 @@
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                                 <div>
-                                    <h4 class="font-bold text-slate-900 text-base" id="savingsGoalTitle">Kein Sparziel definiert</h4>
-                                    <p class="text-xs text-slate-500" id="savingsGoalDate">Zieldatum: --</p>
+                                    <h4 class="font-bold text-slate-900 text-base" id="savingsGoalTitle">Notgroschen Aufbau</h4>
+                                    <p class="text-xs text-slate-500" id="savingsGoalDate">Zieldatum: 31.12.2026</p>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-lg font-bold text-emerald-600" id="currentSavingsText">0 €</span>
-                                    <span class="text-slate-400 text-sm" id="targetSavingsText"> / 0 €</span>
+                                    <span class="text-lg font-bold text-emerald-600" id="currentSavingsText">1.200 €</span>
+                                    <span class="text-slate-400 text-sm" id="targetSavingsText"> / 3.000 €</span>
                                 </div>
                             </div>
 
                             <!-- Progress Bar -->
                             <div class="w-full bg-slate-200 rounded-full h-4 overflow-hidden mb-2">
-                                <div id="savingsProgressBar" class="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full progress-bar-fill" style="width: 0%;"></div>
+                                <div id="savingsProgressBar" class="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full progress-bar-fill" style="width: 40%;"></div>
                             </div>
 
                             <div class="flex justify-between items-center text-xs text-slate-500 font-medium">
-                                <span id="progressPercentageText">0% erreicht</span>
-                                <span id="remainingSavingsText">Noch 0 € verbleibend</span>
+                                <span id="progressPercentageText">40% erreicht</span>
+                                <span id="remainingSavingsText">Noch 1.800 € verbleibend</span>
                             </div>
                         </div>
 
                         <!-- Quick Deposit Simulation -->
-                        <div class="flex items-center gap-3 bg-emerald-50/50 border border-emerald-100 p-3 rounded-xl">
+                        <div class="flex flex-wrap items-center gap-3 bg-emerald-50/50 border border-emerald-100 p-3 rounded-xl">
                             <span class="text-xs font-medium text-emerald-800">Sparbetrag einzahlen:</span>
                             <button onclick="addSavings(50)" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3 py-1.5 rounded-lg transition shadow-sm">+ 50 €</button>
                             <button onclick="addSavings(100)" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3 py-1.5 rounded-lg transition shadow-sm">+ 100 €</button>
@@ -206,7 +206,7 @@
                         <span class="flex items-center gap-1.5">
                             <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Auto-Save aktiv (Aufrunden bei Kartenzahlung)
                         </span>
-                        <span class="font-semibold text-slate-700" id="autoSaveDisplay">+0,00 € diesen Monat gespart</span>
+                        <span class="font-semibold text-slate-700" id="autoSaveDisplay">+14,50 € diesen Monat gespart</span>
                     </div>
                 </div>
 
@@ -223,7 +223,7 @@
 
                         <!-- Subscription List -->
                         <div class="space-y-3" id="subscriptionsList">
-                            <div class="p-3 text-center text-xs text-slate-400">Keine Verträge erkannt.</div>
+                            <!-- Inhalt wird via JS befüllt -->
                         </div>
                     </div>
 
@@ -253,15 +253,13 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100" id="transactionTableBody">
-                                <tr>
-                                    <td colspan="4" class="py-4 text-center text-xs text-slate-400">Keine Buchungen vorhanden.</td>
-                                </tr>
+                                <!-- Buchungen werden hier dynamisch eingefügt -->
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- Trendanalyse Mockup -->
+                <!-- Trendanalyse -->
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-4">
@@ -272,12 +270,38 @@
 
                         <!-- Simulated Bar Chart -->
                         <div class="space-y-4" id="trendChart">
-                            <div class="text-center text-xs text-slate-400 py-4">Noch nicht genügend Daten für eine Trendanalyse vorhanden.</div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1 font-medium">
+                                    <span>September</span>
+                                    <span class="text-slate-600">450 € (18%)</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                    <div class="bg-emerald-400 h-2.5 rounded-full" style="width: 45%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1 font-medium">
+                                    <span>Oktober</span>
+                                    <span class="text-slate-600">620 € (24%)</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                    <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 62%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1 font-medium">
+                                    <span>November (Aktuell)</span>
+                                    <span class="text-slate-600" id="currentMonthSavingsChart">750 € (30%)</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                    <div class="bg-emerald-600 h-2.5 rounded-full" style="width: 75%;"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs text-slate-600 mt-6" id="trendTip">
-                        💡 <strong>Felix Tipp:</strong> Füge Buchungen hinzu, um Auswertungen zu erhalten.
+                        💡 <strong>Felix Tipp:</strong> Deine Sparquote stieg diesen Monat um +6%. Weiter so!
                     </div>
                 </div>
             </div>
@@ -305,7 +329,7 @@
 
                 <!-- Bank Cards Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="bankCardsGrid">
-                    <!-- Banken werden hier dynamisch oder per Server geladen -->
+                    <!-- Banken werden hier dynamisch per JavaScript geladen -->
                 </div>
             </div>
         </section>
@@ -320,7 +344,7 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="requirementsGrid">
                     <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-01</span>
@@ -345,3 +369,128 @@
                         <div class="flex items-center gap-3 mb-3">
                             <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-03</span>
                             <h3 class="font-bold text-slate-900">Frühwarnsystem</h3>
+                            <p class="text-sm text-slate-600">
+                                Automatische Warnung bei drohenden Liquiditätsengpässen basierend auf anstehenden Fixkosten.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-04</span>
+                            <h3 class="font-bold text-slate-900">Sparziel-Visualisierung</h3>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            Fortschrittsanzeige für definierte Sparziele inklusive automatischer Berechnung verbleibender Beträge.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-05</span>
+                            <h3 class="font-bold text-slate-900">Monatsvergleich & Trends</h3>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            Vergleich der Sparquote und Ausgaben über mehrere Monate hinweg zur Erkennung von Verhaltensmustern.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-06</span>
+                            <h3 class="font-bold text-slate-900">Vertragserkennung & Wecker</h3>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            Erkennung wiederkehrender Abonnements mit rechtzeitigen Benachrichtigungen vor Ablauf der Kündigungsfrist.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL: BUCHUNG HINZUFÜGEN -->
+    <div id="addTransactionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Neue Buchung hinzufügen</h3>
+                <button onclick="closeModal('addTransactionModal')" class="text-slate-400 hover:text-slate-600 text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="transactionForm" onsubmit="handleAddTransaction(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Beschreibung / Name</label>
+                    <input type="text" id="txName" required placeholder="z. B. Gehalt, Supermarkt, Netflix" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Betrag (€)</label>
+                        <input type="number" step="0.01" id="txAmount" required placeholder="0.00" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Typ</label>
+                        <select id="txType" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                            <option value="income">Einnahme</option>
+                            <option value="expense">Ausgabe</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Konto</label>
+                        <input type="text" id="txAccount" required placeholder="Girokonto, Karte" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Fixkosten?</label>
+                        <select id="txIsFixed" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                            <option value="false">Nein (Einmalig)</option>
+                            <option value="true">Ja (Monatlich)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-3">
+                    <button type="button" onclick="closeModal('addTransactionModal')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg">Abbrechen</button>
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg shadow-sm">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: SZENARIO-SIMULATOR -->
+    <div id="simulatorModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Szenario-Check Simulator</h3>
+                <button onclick="closeModal('simulatorModal')" class="text-slate-400 hover:text-slate-600 text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Prüfe, wie sich eine Anschaffung oder Gehaltsänderung auf deine Finanzen auswirkt.</p>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Einmalige Sonderausgabe (€)</label>
+                    <input type="number" id="simExpense" placeholder="z. B. 500" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Monatliche Zusatzkosten (€)</label>
+                    <input type="number" id="simMonthlyExpense" placeholder="z. B. 49" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none">
+                </div>
+                <button onclick="runSimulation()" class="w-full py-2 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium rounded-lg">Berechnen</button>
+                <div id="simResult" class="hidden p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 mt-auto">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>&copy; 2026 Finanz Felix - Dein intelligenter Finanzbegleiter. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logik -->
+    <script src="script.js"></script>
+</body>
+</html>
