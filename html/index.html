@@ -6,6 +6,11 @@
     <title>Finanz Felix - Dein intelligenter Finanzbegleiter</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts Inter -->
@@ -13,10 +18,10 @@
     <!-- Externe Stylesheet -->
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col bg-slate-50">
+<body class="text-slate-800 dark:text-slate-100 antialiased min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
 
     <!-- Header / Navigation -->
-    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+    <header class="bg-slate-900 dark:bg-slate-950 text-white sticky top-0 z-40 shadow-md border-b border-transparent dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-green-400 flex items-center justify-center text-slate-900 text-xl font-bold shadow-lg">
@@ -31,23 +36,30 @@
                 </div>
             </div>
 
-            <!-- Tab Navigation -->
-            <nav class="flex bg-slate-800/80 p-1.5 rounded-xl border border-slate-700/50">
-                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2">
-                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+            <!-- Navigation & Theme Toggle -->
+            <div class="flex items-center gap-3 flex-wrap justify-center">
+                <nav class="flex bg-slate-800/80 dark:bg-slate-900 p-1.5 rounded-xl border border-slate-700/50 dark:border-slate-800">
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie"></i> Dashboard
+                    </button>
+                    <button onclick="switchTab('banks')" id="tab-banks" class="tab-btn text-slate-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-building-columns"></i> Banken-Vergleich
+                    </button>
+                    <button onclick="switchTab('requirements')" id="tab-requirements" class="tab-btn text-slate-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i> Anforderungen (REQ)
+                    </button>
+                </nav>
+
+                <!-- Light / Dark Mode Switch -->
+                <button onclick="toggleTheme()" id="themeToggleBtn" title="Design wechseln" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-700/50 dark:border-slate-800 text-slate-300 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
                 </button>
-                <button onclick="switchTab('banks')" id="tab-banks" class="tab-btn text-slate-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2">
-                    <i class="fa-solid fa-building-columns"></i> Banken-Vergleich
-                </button>
-                <button onclick="switchTab('requirements')" id="tab-requirements" class="tab-btn text-slate-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2">
-                    <i class="fa-solid fa-list-check"></i> Anforderungen (REQ)
-                </button>
-            </nav>
+            </div>
         </div>
     </header>
 
     <!-- Hero Banner -->
-    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white border-b border-slate-700/50">
+    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 text-white border-b border-slate-700/50 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                 <div>
@@ -60,7 +72,7 @@
                     <button onclick="openModal('addTransactionModal')" class="flex-1 md:flex-initial bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-sm transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-plus"></i> Buchung hinzufügen
                     </button>
-                    <button onclick="openModal('simulatorModal')" class="flex-1 md:flex-initial bg-slate-700 hover:bg-slate-600 text-white font-medium px-4 py-2.5 rounded-lg text-sm transition flex items-center justify-center gap-2">
+                    <button onclick="openModal('simulatorModal')" class="flex-1 md:flex-initial bg-slate-700 hover:bg-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-medium px-4 py-2.5 rounded-lg text-sm transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-calculator"></i> Szenario-Check
                     </button>
                 </div>
@@ -75,20 +87,20 @@
         <section id="content-dashboard" class="space-y-8">
             
             <!-- Frühwarnsystem Banner -->
-            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm transition-all duration-300" id="warningBanner">
+            <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm transition-all duration-300" id="warningBanner">
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0" id="warningIcon">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0" id="warningIcon">
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h3 class="font-bold text-slate-900" id="warningTitle">Frühwarnsystem: Status Optimal</h3>
-                            <span class="bg-emerald-200 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-semibold" id="warningBadge">Sicher</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white" id="warningTitle">Frühwarnsystem: Status Optimal</h3>
+                            <span class="bg-emerald-200 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-300 text-xs px-2.5 py-0.5 rounded-full font-semibold" id="warningBadge">Sicher</span>
                         </div>
-                        <p class="text-sm text-slate-600 mt-0.5" id="warningText">Keine Engpässe prognostiziert. Dein Liquiditäts-Puffer deckt deine Fixkosten ab.</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" id="warningText">Keine Engpässe prognostiziert. Dein Liquiditäts-Puffer deckt deine Fixkosten ab.</p>
                     </div>
                 </div>
-                <button onclick="toggleAlertDemo()" class="text-xs bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-3 py-2 rounded-lg font-medium transition shrink-0">
+                <button onclick="toggleAlertDemo()" class="text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-lg font-medium transition shrink-0">
                     <i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1"></i> Engpass-Warnung simulieren
                 </button>
             </div>
@@ -96,57 +108,57 @@
             <!-- KPI Cards Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <!-- Einnahmen -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-                    <div class="flex justify-between items-center text-slate-500 text-sm font-medium">
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-center text-slate-500 dark:text-slate-400 text-sm font-medium">
                         <span>Einnahmen (Monat)</span>
-                        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                             <i class="fa-solid fa-arrow-down-left"></i>
                         </div>
                     </div>
-                    <div class="text-2xl font-bold text-slate-900 mt-2" id="totalIncomeDisplay">0,00 €</div>
-                    <div class="text-xs text-slate-500 font-medium mt-2 flex items-center gap-1" id="incomeSubtext">
+                    <div class="text-2xl font-bold text-slate-900 dark:text-white mt-2" id="totalIncomeDisplay">0,00 €</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-2 flex items-center gap-1" id="incomeSubtext">
                         Keine Daten vorhanden
                     </div>
                 </div>
 
                 <!-- Ausgaben -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-                    <div class="flex justify-between items-center text-slate-500 text-sm font-medium">
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-center text-slate-500 dark:text-slate-400 text-sm font-medium">
                         <span>Ausgaben (Monat)</span>
-                        <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+                        <div class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
                             <i class="fa-solid fa-arrow-up-right"></i>
                         </div>
                     </div>
-                    <div class="text-2xl font-bold text-slate-900 mt-2" id="totalExpenseDisplay">0,00 €</div>
-                    <div class="text-xs text-slate-500 font-medium mt-2">
-                        Fixkosten: <span class="font-semibold text-slate-700" id="fixedCostsDisplay">0,00 €</span>
+                    <div class="text-2xl font-bold text-slate-900 dark:text-white mt-2" id="totalExpenseDisplay">0,00 €</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-2">
+                        Fixkosten: <span class="font-semibold text-slate-700 dark:text-slate-200" id="fixedCostsDisplay">0,00 €</span>
                     </div>
                 </div>
 
                 <!-- Notgroschen -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-                    <div class="flex justify-between items-center text-slate-500 text-sm font-medium">
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-center text-slate-500 dark:text-slate-400 text-sm font-medium">
                         <span>Notgroschen-Puffer</span>
-                        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                             <i class="fa-solid fa-vault"></i>
                         </div>
                     </div>
-                    <div class="text-2xl font-bold text-slate-900 mt-2" id="emergencyFundDisplay">0,00 €</div>
-                    <div class="text-xs text-blue-600 font-medium mt-2">
+                    <div class="text-2xl font-bold text-slate-900 dark:text-white mt-2" id="emergencyFundDisplay">0,00 €</div>
+                    <div class="text-xs text-blue-600 dark:text-blue-400 font-medium mt-2">
                         Empfehlung: 3 Monatsgehälter
                     </div>
                 </div>
 
                 <!-- Schulden Status -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-                    <div class="flex justify-between items-center text-slate-500 text-sm font-medium">
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-center text-slate-500 dark:text-slate-400 text-sm font-medium">
                         <span>Schulden-Entwicklung</span>
-                        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                        <div class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
                             <i class="fa-solid fa-chart-line-down"></i>
                         </div>
                     </div>
-                    <div class="text-2xl font-bold text-slate-900 mt-2" id="debtStatusDisplay">Schuldenfrei</div>
-                    <div class="text-xs text-emerald-600 font-medium mt-2 flex items-center gap-1">
+                    <div class="text-2xl font-bold text-slate-900 dark:text-white mt-2" id="debtStatusDisplay">Schuldenfrei</div>
+                    <div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-2 flex items-center gap-1">
                         <i class="fa-solid fa-circle-check"></i> Keine aktiven Konsumkredite
                     </div>
                 </div>
@@ -156,70 +168,70 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 
                 <!-- Sparziel Visualisierung -->
-                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
+                <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-6">
                             <div>
-                                <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                                <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
                                     <i class="fa-solid fa-bullseye text-emerald-500"></i> Aktives Sparziel
                                 </h3>
-                                <p class="text-xs text-slate-500">Visualisierung gemäß REQ-04</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Visualisierung gemäß REQ-04</p>
                             </div>
-                            <span class="bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-lg font-semibold">Unterkonto: Sparen</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs px-3 py-1 rounded-lg font-semibold">Unterkonto: Sparen</span>
                         </div>
 
                         <!-- Main Goal Card -->
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+                        <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-5 mb-6">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                                 <div>
-                                    <h4 class="font-bold text-slate-900 text-base" id="savingsGoalTitle">Notgroschen Aufbau</h4>
-                                    <p class="text-xs text-slate-500" id="savingsGoalDate">Zieldatum: 31.12.2026</p>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-base" id="savingsGoalTitle">Notgroschen Aufbau</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400" id="savingsGoalDate">Zieldatum: 31.12.2026</p>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-lg font-bold text-emerald-600" id="currentSavingsText">1.200 €</span>
+                                    <span class="text-lg font-bold text-emerald-600 dark:text-emerald-400" id="currentSavingsText">1.200 €</span>
                                     <span class="text-slate-400 text-sm" id="targetSavingsText"> / 3.000 €</span>
                                 </div>
                             </div>
 
                             <!-- Progress Bar -->
-                            <div class="w-full bg-slate-200 rounded-full h-4 overflow-hidden mb-2">
+                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-4 overflow-hidden mb-2">
                                 <div id="savingsProgressBar" class="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full progress-bar-fill" style="width: 40%;"></div>
                             </div>
 
-                            <div class="flex justify-between items-center text-xs text-slate-500 font-medium">
+                            <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 font-medium">
                                 <span id="progressPercentageText">40% erreicht</span>
                                 <span id="remainingSavingsText">Noch 1.800 € verbleibend</span>
                             </div>
                         </div>
 
                         <!-- Quick Deposit Simulation -->
-                        <div class="flex flex-wrap items-center gap-3 bg-emerald-50/50 border border-emerald-100 p-3 rounded-xl">
-                            <span class="text-xs font-medium text-emerald-800">Sparbetrag einzahlen:</span>
+                        <div class="flex flex-wrap items-center gap-3 bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 p-3 rounded-xl">
+                            <span class="text-xs font-medium text-emerald-800 dark:text-emerald-300">Sparbetrag einzahlen:</span>
                             <button onclick="addSavings(50)" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3 py-1.5 rounded-lg transition shadow-sm">+ 50 €</button>
                             <button onclick="addSavings(100)" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3 py-1.5 rounded-lg transition shadow-sm">+ 100 €</button>
-                            <button onclick="resetSavings()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-3 py-1.5 rounded-lg transition ml-auto">Zurücksetzen</button>
+                            <button onclick="resetSavings()" class="text-xs bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium px-3 py-1.5 rounded-lg transition ml-auto">Zurücksetzen</button>
                         </div>
                     </div>
 
                     <!-- Auto-Save Info Footer -->
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                         <span class="flex items-center gap-1.5">
                             <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Auto-Save aktiv (Aufrunden bei Kartenzahlung)
                         </span>
-                        <span class="font-semibold text-slate-700" id="autoSaveDisplay">+14,50 € diesen Monat gespart</span>
+                        <span class="font-semibold text-slate-700 dark:text-slate-200" id="autoSaveDisplay">+14,50 € diesen Monat gespart</span>
                     </div>
                 </div>
 
                 <!-- Verträge & Abonnements -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
                                 <i class="fa-solid fa-clock-rotate-left text-blue-500"></i> Vertragserkennung
                             </h3>
                             <span class="text-xs text-slate-400">REQ-06</span>
                         </div>
-                        <p class="text-xs text-slate-500 mb-4">Automatische Erinnerungen vor Vertragsverlängerungen.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Automatische Erinnerungen vor Vertragsverlängerungen.</p>
 
                         <!-- Subscription List -->
                         <div class="space-y-3" id="subscriptionsList">
@@ -227,7 +239,7 @@
                         </div>
                     </div>
 
-                    <button onclick="alert('Vertragswecker eingerichtet: Du wirst 14 Tage vor Ablauf per Push benachrichtigt.')" class="mt-4 w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl text-xs transition">
+                    <button onclick="alert('Vertragswecker eingerichtet: Du wirst 14 Tage vor Ablauf per Push benachrichtigt.')" class="mt-4 w-full py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium rounded-xl text-xs transition">
                         Erinnerungen verwalten
                     </button>
                 </div>
@@ -236,23 +248,23 @@
             <!-- Bottom Section: Transaktionen & Trend -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Transaktionen -->
-                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
+                <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm">
                     <div class="flex justify-between items-center mb-6">
-                        <h3 class="font-bold text-lg text-slate-900">Letzte Buchungen & Tracking</h3>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white">Letzte Buchungen & Tracking</h3>
                         <span class="text-xs text-slate-400">REQ-01</span>
                     </div>
                     
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
                             <thead>
-                                <tr class="text-xs uppercase text-slate-400 border-b border-slate-100">
+                                <tr class="text-xs uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800">
                                     <th class="pb-3 font-semibold">Kategorie / Name</th>
                                     <th class="pb-3 font-semibold">Datum</th>
                                     <th class="pb-3 font-semibold">Konto</th>
                                     <th class="pb-3 font-semibold text-right">Betrag</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100" id="transactionTableBody">
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800" id="transactionTableBody">
                                 <!-- Buchungen werden hier dynamisch eingefügt -->
                             </tbody>
                         </table>
@@ -260,47 +272,47 @@
                 </div>
 
                 <!-- Trendanalyse -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-bold text-lg text-slate-900">Monatsvergleich</h3>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Monatsvergleich</h3>
                             <span class="text-xs text-slate-400">REQ-05</span>
                         </div>
-                        <p class="text-xs text-slate-500 mb-6">Grafische Trendanalyse der Sparquote.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Grafische Trendanalyse der Sparquote.</p>
 
                         <!-- Simulated Bar Chart -->
                         <div class="space-y-4" id="trendChart">
                             <div>
                                 <div class="flex justify-between text-xs mb-1 font-medium">
                                     <span>September</span>
-                                    <span class="text-slate-600">450 € (18%)</span>
+                                    <span class="text-slate-600 dark:text-slate-400">450 € (18%)</span>
                                 </div>
-                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5">
                                     <div class="bg-emerald-400 h-2.5 rounded-full" style="width: 45%;"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="flex justify-between text-xs mb-1 font-medium">
                                     <span>Oktober</span>
-                                    <span class="text-slate-600">620 € (24%)</span>
+                                    <span class="text-slate-600 dark:text-slate-400">620 € (24%)</span>
                                 </div>
-                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5">
                                     <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 62%;"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="flex justify-between text-xs mb-1 font-medium">
                                     <span>November (Aktuell)</span>
-                                    <span class="text-slate-600" id="currentMonthSavingsChart">750 € (30%)</span>
+                                    <span class="text-slate-600 dark:text-slate-400" id="currentMonthSavingsChart">750 € (30%)</span>
                                 </div>
-                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5">
                                     <div class="bg-emerald-600 h-2.5 rounded-full" style="width: 75%;"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs text-slate-600 mt-6" id="trendTip">
+                    <div class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-100 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-300 mt-6" id="trendTip">
                         💡 <strong>Felix Tipp:</strong> Deine Sparquote stieg diesen Monat um +6%. Weiter so!
                     </div>
                 </div>
@@ -310,17 +322,17 @@
 
         <!-- TAB 2: BANKEN-VERGLEICH & RATINGS -->
         <section id="content-banks" class="space-y-6 hidden">
-            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-900">Banken-Finder & Bewertungen</h2>
-                        <p class="text-sm text-slate-500">Finde die kundenfreundlichsten Banken passend zu deinen Finanzzielen (REQ-02 & REQ-12).</p>
+                        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Banken-Finder & Bewertungen</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Finde die kundenfreundlichsten Banken passend zu deinen Finanzzielen (REQ-02 & REQ-12).</p>
                     </div>
                     
                     <!-- Search & Filter Controls -->
                     <div class="flex flex-wrap items-center gap-3">
-                        <input type="text" id="bankSearchInput" onkeyup="filterBanks()" placeholder="Bank suchen..." class="px-4 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <select id="bankSortSelect" onchange="filterBanks()" class="px-4 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <input type="text" id="bankSearchInput" onkeyup="filterBanks()" placeholder="Bank suchen..." class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <select id="bankSortSelect" onchange="filterBanks()" class="px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white dark:bg-slate-800">
                             <option value="rating">Höchstes Rating</option>
                             <option value="friendliness">Kundenfreundlichkeit</option>
                         </select>
@@ -336,71 +348,71 @@
 
         <!-- TAB 3: REQUIREMENTS (REQ) DOCUMENTATION -->
         <section id="content-requirements" class="space-y-6 hidden">
-            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <div class="max-w-3xl mb-8">
-                    <h2 class="text-2xl font-bold text-slate-900">System Requirements (Funktionale Anforderungen)</h2>
-                    <p class="text-sm text-slate-500 mt-1">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">System Requirements (Funktionale Anforderungen)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
                         Offizielle Spezifikation der Kernfunktionalitäten für das Projekt <strong>Finanz Felix</strong>.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="requirementsGrid">
-                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
+                    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:border-emerald-500/50 transition">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-01</span>
-                            <h3 class="font-bold text-slate-900">Finanz-Tracking</h3>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Finanz-Tracking</h3>
                         </div>
-                        <p class="text-sm text-slate-600">
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
                             Das System muss Einnahmen und Ausgaben erfassen und übersichtlich in einer Übersicht darstellen.
                         </p>
                     </div>
 
-                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
+                    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:border-emerald-500/50 transition">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-02</span>
-                            <h3 class="font-bold text-slate-900">Banken-Vergleich & Ratings</h3>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Banken-Vergleich & Ratings</h3>
                         </div>
-                        <p class="text-sm text-slate-600">
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
                             Das System muss es Nutzern ermöglichen, Banken anhand von Ratings und Bewertungen zu durchsuchen und miteinander zu vergleichen.
                         </p>
                     </div>
 
-                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
+                    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:border-emerald-500/50 transition">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-03</span>
-                            <h3 class="font-bold text-slate-900">Frühwarnsystem</h3>
-                            <p class="text-sm text-slate-600">
-                                Automatische Warnung bei drohenden Liquiditätsengpässen basierend auf anstehenden Fixkosten.
-                            </p>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Frühwarnsystem</h3>
                         </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
+                            Automatische Warnung bei drohenden Liquiditätsengpässen basierend auf anstehenden Fixkosten.
+                        </p>
                     </div>
 
-                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
+                    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:border-emerald-500/50 transition">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-04</span>
-                            <h3 class="font-bold text-slate-900">Sparziel-Visualisierung</h3>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Sparziel-Visualisierung</h3>
                         </div>
-                        <p class="text-sm text-slate-600">
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
                             Fortschrittsanzeige für definierte Sparziele inklusive automatischer Berechnung verbleibender Beträge.
                         </p>
                     </div>
 
-                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
+                    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:border-emerald-500/50 transition">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-05</span>
-                            <h3 class="font-bold text-slate-900">Monatsvergleich & Trends</h3>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Monatsvergleich & Trends</h3>
                         </div>
-                        <p class="text-sm text-slate-600">
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
                             Vergleich der Sparquote und Ausgaben über mehrere Monate hinweg zur Erkennung von Verhaltensmustern.
                         </p>
                     </div>
 
-                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-500/50 transition">
+                    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:border-emerald-500/50 transition">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">REQ-06</span>
-                            <h3 class="font-bold text-slate-900">Vertragserkennung & Wecker</h3>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Vertragserkennung & Wecker</h3>
                         </div>
-                        <p class="text-sm text-slate-600">
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
                             Erkennung wiederkehrender Abonnements mit rechtzeitigen Benachrichtigungen vor Ablauf der Kündigungsfrist.
                         </p>
                     </div>
@@ -411,27 +423,27 @@
     </main>
 
     <!-- MODAL: BUCHUNG HINZUFÜGEN -->
-    <div id="addTransactionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+    <div id="addTransactionModal" class="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-slate-900">Neue Buchung hinzufügen</h3>
-                <button onclick="closeModal('addTransactionModal')" class="text-slate-400 hover:text-slate-600 text-lg">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Neue Buchung hinzufügen</h3>
+                <button onclick="closeModal('addTransactionModal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <form id="transactionForm" onsubmit="handleAddTransaction(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Beschreibung / Name</label>
-                    <input type="text" id="txName" required placeholder="z. B. Gehalt, Supermarkt, Netflix" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Beschreibung / Name</label>
+                    <input type="text" id="txName" required placeholder="z. B. Gehalt, Supermarkt, Netflix" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Betrag (€)</label>
-                        <input type="number" step="0.01" id="txAmount" required placeholder="0.00" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Betrag (€)</label>
+                        <input type="number" step="0.01" id="txAmount" required placeholder="0.00" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Typ</label>
-                        <select id="txType" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Typ</label>
+                        <select id="txType" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none bg-white dark:bg-slate-800">
                             <option value="income">Einnahme</option>
                             <option value="expense">Ausgabe</option>
                         </select>
@@ -439,19 +451,19 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Konto</label>
-                        <input type="text" id="txAccount" required placeholder="Girokonto, Karte" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Konto</label>
+                        <input type="text" id="txAccount" required placeholder="Girokonto, Karte" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Fixkosten?</label>
-                        <select id="txIsFixed" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Fixkosten?</label>
+                        <select id="txIsFixed" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none bg-white dark:bg-slate-800">
                             <option value="false">Nein (Einmalig)</option>
                             <option value="true">Ja (Monatlich)</option>
                         </select>
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-3">
-                    <button type="button" onclick="closeModal('addTransactionModal')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg">Abbrechen</button>
+                    <button type="button" onclick="closeModal('addTransactionModal')" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-lg">Abbrechen</button>
                     <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg shadow-sm">Speichern</button>
                 </div>
             </form>
@@ -459,40 +471,62 @@
     </div>
 
     <!-- MODAL: SZENARIO-SIMULATOR -->
-    <div id="simulatorModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+    <div id="simulatorModal" class="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-slate-900">Szenario-Check Simulator</h3>
-                <button onclick="closeModal('simulatorModal')" class="text-slate-400 hover:text-slate-600 text-lg">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Szenario-Check Simulator</h3>
+                <button onclick="closeModal('simulatorModal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <p class="text-xs text-slate-500 mb-4">Prüfe, wie sich eine Anschaffung oder Gehaltsänderung auf deine Finanzen auswirkt.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Prüfe, wie sich eine Anschaffung oder Gehaltsänderung auf deine Finanzen auswirkt.</p>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Einmalige Sonderausgabe (€)</label>
-                    <input type="number" id="simExpense" placeholder="z. B. 500" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none">
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Einmalige Sonderausgabe (€)</label>
+                    <input type="number" id="simExpense" placeholder="z. B. 500" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Monatliche Zusatzkosten (€)</label>
-                    <input type="number" id="simMonthlyExpense" placeholder="z. B. 49" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none">
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Monatliche Zusatzkosten (€)</label>
+                    <input type="number" id="simMonthlyExpense" placeholder="z. B. 49" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white outline-none">
                 </div>
-                <button onclick="runSimulation()" class="w-full py-2 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium rounded-lg">Berechnen</button>
-                <div id="simResult" class="hidden p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700"></div>
+                <button onclick="runSimulation()" class="w-full py-2 bg-slate-800 hover:bg-slate-900 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white text-sm font-medium rounded-lg">Berechnen</button>
+                <div id="simResult" class="hidden p-3 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200"></div>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 mt-auto">
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-400 mt-auto">
         <div class="max-w-7xl mx-auto px-4">
             <p>&copy; 2026 Finanz Felix - Dein intelligenter Finanzbegleiter. Alle Rechte vorbehalten.</p>
         </div>
     </footer>
 
+    <!-- Theme Toggle Logik -->
+    <script>
+        function updateThemeIcon(isDark) {
+            const icon = document.getElementById('themeIcon');
+            if (!icon) return;
+            icon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+        }
+
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+            if (isDark) document.documentElement.classList.add('dark');
+            updateThemeIcon(isDark);
+        })();
+    </script>
+
     <!-- JavaScript Logik -->
     <script src="../sript/script.js"></script>
-
     <script src="../sript/api.js"></script>
 </body>
 </html>
