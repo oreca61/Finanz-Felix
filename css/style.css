@@ -40,12 +40,8 @@ body {
     color: #ffffff;
     box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.45);
 }
-<<<<<<< HEAD
- 
-=======
 
 /* Fortschrittsbalken (Farbe kommt weiterhin aus dem HTML) */
->>>>>>> 177fb330602f672f9e48cf80738a429dbd680728
 .progress-bar-fill {
     transition: width 0.8s ease-in-out;
     border-radius: 999px;
@@ -106,4 +102,29 @@ button:focus-visible {
     * {
         transition: none !important;
     }
+}
+
+/* ===== Dark Mode (aktiv, wenn <html class="dark"> gesetzt ist) ===== */
+html.dark body {
+    background-color: #020617;
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(34, 197, 94, 0.08), transparent 40%),
+        radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.08), transparent 40%);
+}
+
+html.dark .tab-btn:not(.active):hover {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+}
+
+html.dark div.glass-card {
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(51, 65, 85, 0.6);
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
 }
